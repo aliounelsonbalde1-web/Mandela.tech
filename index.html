@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mandela.tech</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(rgba(244, 255, 244, 0.3), rgba(244, 255, 244, 0.3)), url('https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .navbar {
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        .navbar-brand, .nav-link {
+            color: white !important;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .navbar-brand:hover, .nav-link:hover {
+            color: #e8f5e8 !important;
+        }
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4caf50, #8bc34a);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover;
+            height: 70vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            animation: slideInFromTop 1s ease-out;
+        }
+        @keyframes slideInFromTop {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .hero .lead {
+            font-size: 1.3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: slideInFromBottom 1s ease-out 0.3s both;
+        }
+        @keyframes slideInFromBottom {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        footer {
+            background: linear-gradient(135deg, #1b5e20, #2e7d32);
+            color: white;
+            text-align: center;
+            padding: 40px 0 20px;
+            margin-top: 80px;
+            position: relative;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4caf50, #8bc34a, #cddc39);
+        }
+        .btn-custom {
+            border-radius: 25px;
+            padding: 12px 24px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-custom::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-custom:hover::before {
+            left: 100%;
+        }
+        .rating {
+            color: #ffc107;
+        }
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .category-filter {
+            margin-bottom: 20px;
+        }
+        .category-filter .btn {
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        .contact-form {
+            background: rgba(255,255,255,0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        .newsletter {
+            background: linear-gradient(135deg, #e8f5e8, #f1f8e9);
+            padding: 40px 0;
+            margin: 60px 0;
+        }
+        .testimonial {
+            background: rgba(255,255,255,0.9);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .loading-spinner {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+        }
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+        }
+        .social-links {
+            margin-top: 20px;
+        }
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: #1b5e20;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .social-links a:hover {
+            color: #4caf50;
+            transform: scale(1.2);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .hero {
+                height: 55vh;
+                margin-bottom: 20px;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero .lead {
+                font-size: 1.1rem;
+            }
+            .card {
+                margin-bottom: 15px;
+            }
+            .btn-custom {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            .table-responsive {
+                font-size: 0.9rem;
+            }
+            .contact-form {
+                padding: 20px;
+            }
+            .scrolling-text marquee {
+                font-size: 0.8rem;
+            }
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+            .nav-link {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero {
+                height: 45vh;
+            }
+            .container {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+            .btn-custom {
+                padding: 8px 16px;
+                font-size: 0.8rem;
+            }
+            .card-body {
+                padding: 1rem;
+            }
+            .card-title {
+                font-size: 1.1rem;
+            }
+            .modal-dialog {
+                margin: 0.5rem;
+            }
+            .table th, .table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-leaf"></i> Mandela.tech</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#shop"><i class="fas fa-store"></i> Boutique</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cart"><i class="fas fa-shopping-cart"></i> Panier <span class="badge bg-warning" id="cartCount">0</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="#auth"><i class="fas fa-user"></i> Compte</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about"><i class="fas fa-info-circle"></i> À Propos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div>
+            <h1>Légumes Frais Livrés Chez Vous</h1>
+            <p class="lead">Découvrez notre sélection de légumes bio et frais, directement de la ferme à votre table.</p>
+            <div class="scrolling-text">
+                <marquee behavior="scroll" direction="left" scrollamount="5">Bienvenue dans le monde numérique, faites ta commande et tes produits seront livrés à temps. Sécurité 100%</marquee>
+            </div>
+        </div>
+    </section>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-8">
+                <input type="text" id="search" class="form-control" placeholder="Rechercher un produit...">
+            </div>
+            <div class="col-md-4">
+                <select id="categoryFilter" class="form-select">
+                    <option value="">Toutes les catégories</option>
+                    <option value="fruits">Fruits</option>
+                    <option value="légumes">Légumes</option>
+                    <option value="racines">Racines</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <section id="shop" class="container mt-5">
+        <h2 class="text-center mb-4"><i class="fas fa-shopping-bag"></i> Notre Boutique</h2>
+        <div class="row" id="products"></div>
+    </section>
+
+    <section id="cart" class="container mt-5">
+        <h2><i class="fas fa-shopping-cart"></i> Votre Panier</h2>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Quantité</th>
+                        <th>Prix Unitaire</th>
+                        <th>Total</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="cartItems"></tbody>
+            </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center">
+            <h4>Total : <span id="total">0</span> FCFA</h4>
+            <button class="btn btn-success btn-custom" onclick="checkout()"><i class="fas fa-check"></i> Commander</button>
+        </div>
+    </section>
+
+    <section id="auth" class="container mt-5">
+        <h2 class="text-center"><i class="fas fa-user-circle"></i> Compte Client</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div id="authForms">
+                    <h4>Inscription</h4>
+                    <input id="regName" class="form-control mb-2" placeholder="Nom complet" required>
+                    <input id="regPass" type="password" class="form-control mb-2" placeholder="Mot de passe" required>
+                    <input id="regPassConfirm" type="password" class="form-control mb-2" placeholder="Confirmer le mot de passe" required>
+                    <button class="btn btn-success btn-custom w-100" onclick="register()"><i class="fas fa-user-plus"></i> S'inscrire</button>
+                    <hr>
+                    <h4>Connexion</h4>
+                    <input id="logName" class="form-control mb-2" placeholder="Nom" required>
+                    <input id="logPass" type="password" class="form-control mb-2" placeholder="Mot de passe" required>
+                    <button class="btn btn-primary btn-custom w-100" onclick="login()"><i class="fas fa-sign-in-alt"></i> Se connecter</button>
+                </div>
+
+                <div id="userPanel" style="display:none;">
+                    <h4 class="text-center">Bienvenue, <span id="currentUserSpan"></span> !</h4>
+                    <div class="d-flex justify-content-between mb-3">
+                        <button class="btn btn-primary btn-custom" onclick="openClientBox()"><i class="fas fa-box"></i> Boîte Client</button>
+                        <button class="btn btn-danger btn-custom" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+                    </div>
+                    <div id="userOrders" class="mt-3" style="display:none;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="container mt-5">
+        <h2 class="text-center"><i class="fas fa-info-circle"></i> À Propos de Mandela.tech</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <p>Mandela.tech est votre partenaire pour des légumes frais et bio. Nous nous engageons à fournir des produits de qualité directement des agriculteurs locaux à votre porte.</p>
+                <ul>
+                    <li><i class="fas fa-check text-success"></i> Produits 100% bio</li>
+                    <li><i class="fas fa-check text-success"></i> Livraison rapide</li>
+                    <li><i class="fas fa-check text-success"></i> Support client 24/7</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <img src="https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" class="img-fluid rounded" alt="Légumes frais">
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container mt-5 mb-5">
+        <h2 class="text-center"><i class="fas fa-envelope"></i> Contactez-Nous</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="mb-3">
+                            <input type="text" class="form-control" id="contactName" placeholder="Votre nom" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" id="contactEmail" placeholder="Votre email" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" id="contactMessage" rows="4" placeholder="Votre message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-custom w-100"><i class="fas fa-paper-plane"></i> Envoyer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Mandela.tech. Tous droits réservés.</p>
+            <p><i class="fas fa-phone"></i> +221 78 287 58 37 | <i class="fas fa-envelope"></i> contact@mandela.tech</p>
+        </div>
+    </footer>
+
+    <!-- Product Details Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productModalTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img id="productModalImg" src="" class="img-fluid rounded" alt="">
+                        </div>
+                        <div class="col-md-6">
+                            <p id="productModalDesc"></p>
+                            <p><strong>Prix: <span id="productModalPrice"></span> FCFA</strong></p>
+                            <div class="rating" id="productModalRating"></div>
+                            <button class="btn btn-success btn-custom" id="addToCartBtn"><i class="fas fa-cart-plus"></i> Ajouter au panier</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client Box Modal -->
+    <div class="modal fade" id="clientBoxModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="fas fa-box"></i> Boîte Client - <span id="clientBoxUserName"></span></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="list-group" id="clientBoxNav" role="tablist">
+                                <a class="list-group-item list-group-item-action active" id="orders-tab" data-bs-toggle="list" href="#orders" role="tab">
+                                    <i class="fas fa-shopping-bag"></i> Mes Commandes
+                                </a>
+                                <a class="list-group-item list-group-item-action" id="stats-tab" data-bs-toggle="list" href="#stats" role="tab">
+                                    <i class="fas fa-chart-bar"></i> Statistiques
+                                </a>
+                                <a class="list-group-item list-group-item-action" id="favorites-tab" data-bs-toggle="list" href="#favorites" role="tab">
+                                    <i class="fas fa-heart"></i> Favoris
+                                </a>
+                                <a class="list-group-item list-group-item-action" id="profile-tab" data-bs-toggle="list" href="#profile" role="tab">
+                                    <i class="fas fa-user-edit"></i> Profil
+                                </a>
+                                <a class="list-group-item list-group-item-action" id="support-tab" data-bs-toggle="list" href="#support" role="tab">
+                                    <i class="fas fa-headset"></i> Support
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="orders" role="tabpanel">
+                                    <h4><i class="fas fa-history"></i> Historique des Commandes</h4>
+                                    <div id="clientOrdersHistory"></div>
+                                </div>
+                                <div class="tab-pane fade" id="stats" role="tabpanel">
+                                    <h4><i class="fas fa-chart-line"></i> Vos Statistiques</h4>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="card text-center">
+                                                <div class="card-body">
+                                                    <h5 class="card-title text-primary" id="totalOrders">0</h5>
+                                                    <p class="card-text">Commandes Totales</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="card text-center">
+                                                <div class="card-body">
+                                                    <h5 class="card-title text-success" id="totalSpent">0 FCFA</h5>
+                                                    <p class="card-text">Total Dépensé</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="card text-center">
+                                                <div class="card-body">
+                                                    <h5 class="card-title text-info" id="avgOrder">0 FCFA</h5>
+                                                    <p class="card-text">Panier Moyen</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4">
+                                        <h5>Produits les Plus Commandés</h5>
+                                        <div id="topProducts"></div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="favorites" role="tabpanel">
+                                    <h4><i class="fas fa-heart"></i> Produits Favoris</h4>
+                                    <p>Enregistrez vos produits préférés pour un accès rapide.</p>
+                                    <div id="favoriteProducts"></div>
+                                </div>
+                                <div class="tab-pane fade" id="profile" role="tabpanel">
+                                    <h4><i class="fas fa-user-edit"></i> Modifier le Profil</h4>
+                                    <form id="profileForm">
+                                        <div class="mb-3">
+                                            <label for="profileName" class="form-label">Nom</label>
+                                            <input type="text" class="form-control" id="profileName" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="profileEmail" class="form-label">Email</label>
+                                            <input type="email" class="form-control" id="profileEmail">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="profilePhone" class="form-label">Téléphone</label>
+                                            <input type="tel" class="form-control" id="profilePhone">
+                                        </div>
+                                        <button type="submit" class="btn btn-primary btn-custom"><i class="fas fa-save"></i> Sauvegarder</button>
+                                    </form>
+                                </div>
+                                <div class="tab-pane fade" id="support" role="tabpanel">
+                                    <h4><i class="fas fa-headset"></i> Support Client</h4>
+                                    <p>Notre équipe est là pour vous aider 24/7.</p>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="card">
+                                                <div class="card-body">
+                                                    <h5 class="card-title"><i class="fas fa-phone"></i> Téléphone</h5>
+                                                    <p class="card-text">+221 78 287 58 37</p>
+                                                    <a href="tel:+221782875837" class="btn btn-success btn-sm">Appeler</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card">
+                                                <div class="card-body">
+                                                    <h5 class="card-title"><i class="fab fa-whatsapp"></i> WhatsApp</h5>
+                                                    <p class="card-text">Discutez avec nous</p>
+                                                    <a href="https://wa.me/221782875837" class="btn btn-success btn-sm">Ouvrir WhatsApp</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4">
+                                        <h5>Envoyer un Message</h5>
+                                        <form id="supportForm">
+                                            <div class="mb-3">
+                                                <textarea class="form-control" id="supportMessage" rows="4" placeholder="Décrivez votre problème..." required></textarea>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary btn-custom"><i class="fas fa-paper-plane"></i> Envoyer</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Données des produits avec 25 légumes et fruits uniques et images spécifiques
+        const productsData = [
+            {id:1, name:"Tomate", price:500, img:"https://images.unsplash.com/photo-1546470427-e9e85214c0f4?w=400", category:"légumes", rating:4.5, desc:"Tomates rouges et juteuses, parfaites pour vos salades."},
+            {id:2, name:"Carotte", price:400, img:"https://images.unsplash.com/photo-1582515073490-dc34d28d9c2a?w=400", category:"racines", rating:4.2, desc:"Carottes croquantes et sucrées, riches en vitamines."},
+            {id:3, name:"Chou", price:700, img:"https://images.unsplash.com/photo-1604908176997-431a3b2c8b3c?w=400", category:"légumes", rating:4.0, desc:"Chou vert frais, idéal pour les soupes et les salades."},
+            {id:4, name:"Oignon", price:600, img:"https://images.unsplash.com/photo-1506806732259-39c2d0268443?w=400", category:"légumes", rating:4.3, desc:"Oignons doux et savoureux, essentiels en cuisine."},
+            {id:5, name:"Poivron", price:800, img:"https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=400", category:"légumes", rating:4.6, desc:"Poivrons colorés, riches en antioxydants."},
+            {id:6, name:"Aubergine", price:650, img:"https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400", category:"légumes", rating:4.1, desc:"Aubergines fermes et savoureuses."},
+            {id:7, name:"Courgette", price:550, img:"https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400", category:"légumes", rating:4.4, desc:"Courgettes tendres et polyvalentes."},
+            {id:8, name:"Brocoli", price:750, img:"https://images.unsplash.com/photo-1583663848850-8e3b3c6c6789?w=400", category:"légumes", rating:4.7, desc:"Brocolis croquants, source de nutriments essentiels."},
+            {id:9, name:"Épinard", price:450, img:"https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400", category:"légumes", rating:4.2, desc:"Épinards frais, riches en fer."},
+            {id:10, name:"Radis", price:350, img:"https://images.unsplash.com/photo-1587302178908-8e5c0e2b3b4a?w=400", category:"racines", rating:3.9, desc:"Radis piquants et rafraîchissants."},
+            {id:11, name:"Concombre", price:400, img:"https://images.unsplash.com/photo-1604977042946-1eecc30f30d3?w=400", category:"légumes", rating:4.3, desc:"Concombres frais et hydratants."},
+            {id:12, name:"Pomme de terre", price:300, img:"https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400", category:"racines", rating:4.5, desc:"Pommes de terre de qualité supérieure."},
+            {id:13, name:"Poireau", price:600, img:"https://images.unsplash.com/photo-1582515073490-dc34d28d9c2a?w=400", category:"légumes", rating:4.0, desc:"Poireaux tendres et savoureux."},
+            {id:14, name:"Fenouil", price:700, img:"https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400", category:"légumes", rating:4.1, desc:"Fenouil aromatique et digeste."},
+            {id:15, name:"Artichaut", price:900, img:"https://images.unsplash.com/photo-1587302178908-8e5c0e2b3b4a?w=400", category:"légumes", rating:4.6, desc:"Artichauts frais et délicieux."},
+            {id:16, name:"Banane", price:600, img:"https://images.unsplash.com/photo-1571771019784-3ff35f4f4277?w=400", category:"fruits", rating:4.8, desc:"Bananes mûres et sucrées, parfaites pour un en-cas sain."},
+            {id:17, name:"Orange", price:450, img:"https://images.unsplash.com/photo-1547514701-84ae1dd6c609?w=400", category:"fruits", rating:4.4, desc:"Oranges juteuses, riches en vitamine C."},
+            {id:18, name:"Pomme", price:550, img:"https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400", category:"fruits", rating:4.6, desc:"Pommes croquantes et savoureuses."},
+            {id:19, name:"Mangue", price:800, img:"https://images.unsplash.com/photo-1553279768-865429fa0078?w=400", category:"fruits", rating:4.9, desc:"Mangues exotiques et sucrées."},
+            {id:20, name:"Ananas", price:700, img:"https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=400", category:"fruits", rating:4.7, desc:"Ananas frais et rafraîchissant."},
+            {id:21, name:"Citron", price:300, img:"https://images.unsplash.com/photo-1582515073490-dc34d28d9c2a?w=400", category:"fruits", rating:4.2, desc:"Citrons acides et parfumés."},
+            {id:22, name:"Pastèque", price:900, img:"https://images.unsplash.com/photo-1582284540020-8acbe03f4924?w=400", category:"fruits", rating:4.5, desc:"Pastèque juteuse et désaltérante."},
+            {id:23, name:"Kiwi", price:650, img:"https://images.unsplash.com/photo-1585059895524-723b3853040f?w=400", category:"fruits", rating:4.3, desc:"Kiwis acidulés et riches en nutriments."},
+            {id:24, name:"Raisin", price:750, img:"https://images.unsplash.com/photo-1537640538966-79f36943f303?w=400", category:"fruits", rating:4.4, desc:"Raisins sucrés et juteux."},
+            {id:25, name:"Fraise", price:850, img:"https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?w=400", category:"fruits", rating:4.8, desc:"Fraises parfumées et délicieuses."}
+        ];
+
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+        let orders = JSON.parse(localStorage.getItem("orders")) || {};
+        let currentUser = localStorage.getItem("currentUser");
+        let currentFilter = { search: "", category: "" };
+
+        // Éléments DOM
+        const productsEl = document.getElementById('products');
+        const cartItemsEl = document.getElementById('cartItems');
+        const totalEl = document.getElementById('total');
+        const cartCountEl = document.getElementById('cartCount');
+        const searchEl = document.getElementById('search');
+        const categoryFilterEl = document.getElementById('categoryFilter');
+        const authFormsEl = document.getElementById('authForms');
+        const userPanelEl = document.getElementById('userPanel');
+        const currentUserSpanEl = document.getElementById('currentUserSpan');
+        const productModal = new bootstrap.Modal(document.getElementById('productModal'));
+        const contactFormEl = document.getElementById('contactForm');
+
+        // Fonctions utilitaires
+        function showAlert(message, type = 'info') {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            alertDiv.innerHTML = `${message}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>`;
+            document.body.appendChild(alertDiv);
+            setTimeout(() => alertDiv.remove(), 5000);
+        }
+
+        function renderStars(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                stars += i <= rating ? '<i class="fas fa-star"></i>' : '<i class="far fa-star"></i>';
+            }
+            return stars;
+        }
+
+        // Rendu des produits
+        function renderProducts() {
+            const filteredProducts = productsData.filter(p => {
+                const matchesSearch = p.name.toLowerCase().includes(currentFilter.search);
+                const matchesCategory = !currentFilter.category || p.category === currentFilter.category;
+                return matchesSearch && matchesCategory;
+            });
+
+            productsEl.innerHTML = filteredProducts.map(p => `
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                    <div class="card h-100">
+                        <img src="${p.img}" class="card-img-top" alt="${p.name}" style="height: 200px; object-fit: cover;">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">${p.name}</h5>
+                            <div class="rating mb-2">${renderStars(p.rating)}</div>
+                            <p class="card-text">${p.price} FCFA</p>
+                            <div class="mt-auto">
+                                <button class="btn btn-outline-primary btn-sm me-2" onclick="showProductDetails(${p.id})"><i class="fas fa-eye"></i> Détails</button>
+                                <button class="btn btn-success btn-sm" onclick="addToCart(${p.id})"><i class="fas fa-cart-plus"></i> Ajouter</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // Afficher les détails du produit
+        function showProductDetails(id) {
+            const product = productsData.find(p => p.id === id);
+            if (!product) return;
+
+            document.getElementById('productModalTitle').textContent = product.name;
+            document.getElementById('productModalImg').src = product.img;
+            document.getElementById('productModalDesc').textContent = product.desc;
+            document.getElementById('productModalPrice').textContent = product.price;
+            document.getElementById('productModalRating').innerHTML = renderStars(product.rating);
+            document.getElementById('addToCartBtn').onclick = () => {
+                addToCart(id);
+                productModal.hide();
+            };
+
+            productModal.show();
+        }
+
+        // Ajouter au panier
+        function addToCart(id) {
+            const product = productsData.find(p => p.id === id);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCart();
+            showAlert(`${product.name} ajouté au panier !`, 'success');
+        }
+
+        // Mettre à jour le panier
+        function updateCart() {
+            localStorage.setItem("cart", JSON.stringify(cart));
+            let total = 0;
+            cartItemsEl.innerHTML = cart.map((item, idx) => {
+                const itemTotal = item.price * item.qty;
+                total += itemTotal;
+                return `
+                    <tr>
+                        <td>${item.name}</td>
+                        <td>
+                            <div class="input-group input-group-sm">
+                                <button class="btn btn-outline-secondary" onclick="changeQty(${idx}, -1)">-</button>
+                                <input type="number" class="form-control text-center" value="${item.qty}" min="1" onchange="updateQty(${idx}, this.value)">
+                                <button class="btn btn-outline-secondary" onclick="changeQty(${idx}, 1)">+</button>
+                            </div>
+                        </td>
+                        <td>${item.price} FCFA</td>
+                        <td>${itemTotal} FCFA</td>
+                        <td><button class="btn btn-danger btn-sm" onclick="removeFromCart(${idx})"><i class="fas fa-trash"></i></button></td>
+                    </tr>
+                `;
+            }).join("");
+            totalEl.textContent = total;
+            cartCountEl.textContent = cart.length;
+        }
+
+        // Changer la quantité
+        function changeQty(idx, delta) {
+            cart[idx].qty = Math.max(1, cart[idx].qty + delta);
+            updateCart();
+        }
+
+        // Mettre à jour la quantité
+        function updateQty(idx, qty) {
+            cart[idx].qty = Math.max(1, parseInt(qty) || 1);
+            updateCart();
+        }
+
+        // Supprimer du panier
+        function removeFromCart(idx) {
+            cart.splice(idx, 1);
+            updateCart();
+            showAlert('Produit supprimé du panier.', 'info');
+        }
+
+        // Inscription
+        function register() {
+            const name = document.getElementById('regName').value.trim();
+            const pass = document.getElementById('regPass').value;
+            const passConfirm = document.getElementById('regPassConfirm').value;
+
+            if (!name || !pass || !passConfirm) {
+                showAlert('Veuillez remplir tous les champs.', 'warning');
+                return;
+            }
+            if (pass !== passConfirm) {
+                showAlert('Les mots de passe ne correspondent pas.', 'warning');
+                return;
+            }
+            if (users.find(u => u.name === name)) {
+                showAlert('Cet utilisateur existe déjà.', 'warning');
+                return;
+            }
+
+            users.push({ name, pass });
+            localStorage.setItem("users", JSON.stringify(users));
+            showAlert('Compte créé avec succès !', 'success');
+            document.getElementById('regName').value = '';
+            document.getElementById('regPass').value = '';
+            document.getElementById('regPassConfirm').value = '';
+        }
+
+        // Connexion
+        function login() {
+            const name = document.getElementById('logName').value.trim();
+            const pass = document.getElementById('logPass').value;
+
+            if (!name || !pass) {
+                showAlert('Veuillez saisir votre nom et mot de passe.', 'warning');
+                return;
+            }
+
+            const user = users.find(u => u.name === name && u.pass === pass);
+            if (!user) {
+                showAlert('Nom ou mot de passe incorrect.', 'danger');
+                return;
+            }
+
+            currentUser = user.name;
+            localStorage.setItem("currentUser", currentUser);
+            showUser();
+            showAlert(`Bienvenue, ${currentUser} !`, 'success');
+        }
+
+        // Afficher l'utilisateur
+        function showUser() {
+            if (currentUser) {
+                authFormsEl.style.display = "none";
+                userPanelEl.style.display = "block";
+                currentUserSpanEl.textContent = currentUser;
+                renderUserOrders();
+            } else {
+                authFormsEl.style.display = "block";
+                userPanelEl.style.display = "none";
+            }
+        }
+
+        // Rendre les commandes de l'utilisateur
+        function renderUserOrders() {
+            if (!currentUser || !orders[currentUser]) {
+                document.getElementById('userOrders').innerHTML = '<p>Aucune commande trouvée.</p>';
+                return;
+            }
+
+            const userOrders = orders[currentUser];
+            document.getElementById('userOrders').innerHTML = userOrders.map(order => {
+                const orderDate = new Date(order.timestamp);
+                const now = Date.now();
+                const timeDiff = now - order.timestamp;
+                const tenMinutes = 10 * 60 * 1000;
+                const canModify = timeDiff <= tenMinutes;
+
+                return `
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="card-title">Commande #${order.id}</h6>
+                            <p class="card-text">Date: ${orderDate.toLocaleString()}</p>
+                            <p class="card-text">Total: ${order.total} FCFA</p>
+                            <p class="card-text">Statut: ${order.status}</p>
+                            <p class="card-text">Produits: ${order.items.map(item => `${item.name} (x${item.qty})`).join(', ')}</p>
+                            <div class="btn-group">
+                                ${canModify ? `<button class="btn btn-warning btn-sm" onclick="modifyOrder(${order.id})"><i class="fas fa-edit"></i> Modifier</button>` : ''}
+                                <button class="btn btn-danger btn-sm" onclick="deleteOrder(${order.id})"><i class="fas fa-trash"></i> Supprimer</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Modifier une commande (dans les 10 minutes)
+        function modifyOrder(orderId) {
+            const order = orders[currentUser].find(o => o.id === orderId);
+            if (!order) return;
+
+            const timeDiff = Date.now() - order.timestamp;
+            const tenMinutes = 10 * 60 * 1000;
+            if (timeDiff > tenMinutes) {
+                showAlert('Le délai de modification de 10 minutes est dépassé.', 'warning');
+                return;
+            }
+
+            // Restaurer les articles dans le panier
+            cart = [...order.items];
+            updateCart();
+
+            // Supprimer la commande
+            orders[currentUser] = orders[currentUser].filter(o => o.id !== orderId);
+            localStorage.setItem("orders", JSON.stringify(orders));
+            renderUserOrders();
+
+            showAlert('Commande restaurée dans le panier pour modification.', 'info');
+        }
+
+        // Supprimer une commande
+        function deleteOrder(orderId) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette commande ?')) {
+                orders[currentUser] = orders[currentUser].filter(o => o.id !== orderId);
+                localStorage.setItem("orders", JSON.stringify(orders));
+                renderUserOrders();
+                showAlert('Commande supprimée.', 'success');
+            }
+        }
+
+        // Déconnexion
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem("currentUser");
+            showUser();
+            showAlert('Déconnexion réussie.', 'info');
+        }
+
+        // Commander
+        function checkout() {
+            if (!currentUser) {
+                showAlert('Veuillez vous connecter pour commander.', 'warning');
+                return;
+            }
+            if (cart.length === 0) {
+                showAlert('Votre panier est vide.', 'warning');
+                return;
+            }
+
+            const total = parseInt(totalEl.textContent);
+            const order = {
+                id: Date.now(),
+                user: currentUser,
+                items: [...cart],
+                total: total,
+                timestamp: Date.now(),
+                status: 'pending'
+            };
+
+            if (!orders[currentUser]) orders[currentUser] = [];
+            orders[currentUser].push(order);
+            localStorage.setItem("orders", JSON.stringify(orders));
+
+            const message = `Bonjour ${currentUser}, votre commande de ${total} FCFA est confirmée. Produits: ${cart.map(item => `${item.name} (x${item.qty})`).join(', ')}. Merci d'avoir acheté sur Mandela.tech !`;
+
+            // Alerte pour paiement sur Wave
+            alert('Veuillez payer votre commande sur Wave au numéro +221 78 287 58 37. Le prix de la livraison sera discuté sur WhatsApp.');
+
+            // Redirection vers WhatsApp
+            window.location.href = `https://wa.me/221782875837?text=${encodeURIComponent(message)}`;
+            showAlert('Redirection vers WhatsApp en cours...', 'success');
+
+            // Vider le panier après commande
+            cart = [];
+            updateCart();
+            renderUserOrders();
+        }
+
+        // Gestionnaire de formulaire de contact
+        contactFormEl.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+
+            if (!name || !email || !message) {
+                showAlert('Veuillez remplir tous les champs du formulaire.', 'warning');
+                return;
+            }
+
+            // Simulation d'envoi (en réalité, utiliser une API)
+            showAlert('Message envoyé avec succès ! Nous vous répondrons bientôt.', 'success');
+            contactFormEl.reset();
+        });
+
+        // Événements
+        searchEl.addEventListener('input', e => {
+            currentFilter.search = e.target.value.toLowerCase();
+            renderProducts();
+        });
+
+        categoryFilterEl.addEventListener('change', e => {
+            currentFilter.category = e.target.value;
+            renderProducts();
+        });
+
+        // Initialisation
+        renderProducts();
+        updateCart();
+        showUser();
+    </script>
+</body>
+</html>
